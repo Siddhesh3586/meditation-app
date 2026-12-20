@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaansDost — Meditation &amp; Breathing | Saans lo, mann shaant</title>
+<meta name="description" content="SaansDost is a calming breathing and meditation app: a live breathing orb, Box, 4-7-8 and custom patterns, session timer, soft bells, streaks and a weekly chart — all in your browser.">
+<meta name="theme-color" content="#0e1a17">
+<meta property="og:title" content="SaansDost — Meditation &amp; Breathing">
+<meta property="og:description" content="Saans lo, mann shaant. Guided breathing patterns, a session timer and your streak — free, in the browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://siddhesh3586.github.io/meditation-app/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1a17'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%239fc5a8' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23e6c98a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="drift" aria-hidden="true"></div>
+
+<header class="wrap hero reveal">
+  <p class="badge"><span class="dot" aria-hidden="true"></span> SAANSDOST · MEDITATION &amp; BREATHING</p>
+  <h1>Saans lo,<br><em>mann shaant.</em></h1>
+  <p class="sub">Ek ghaira jo tumhari saans ke saath phoolta-sikudta hai. Pattern chuno, timer lagao, aur bas uske saath saans lo — baaki sab yahin, browser mein.</p>
+  <div class="hero-stats" aria-label="Your practice at a glance">
+    <div class="hstat"><b id="statToday">0</b><span>min aaj</span></div>
+    <div class="hstat"><b id="statStreak">0</b><span>din streak</span></div>
+    <div class="hstat"><b id="statTotal">0</b><span>sessions kul</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Breathing stage -->
+  <section class="card stage reveal" aria-labelledby="stageTitle">
+    <h2 id="stageTitle" class="sr-only">Breathing session</h2>
+
+    <div class="presets" role="group" aria-label="Quick sessions">
+      <button type="button" class="preset" data-preset="morning">🌅 Subah fresh <small>3 min · 5–5</small></button>
+      <button type="button" class="preset" data-preset="sleep">🌙 Neend se pehle <small>5 min · 4–7–8</small></button>
+      <button type="button" class="preset" data-preset="break">☕ Kaam break <small>1 min · Box</small></button>
+      <button type="button" class="preset" data-preset="calm">🕊️ Ghabrahat shaant <small>2 min · 4–6</small></button>
+    </div>
+
+    <div class="orb-zone">
+      <svg class="ring" viewBox="0 0 320 320" aria-hidden="true">
+        <circle class="ring-bg" cx="160" cy="160" r="148"></circle>
+        <circle class="ring-fg" id="ringFg" cx="160" cy="160" r="148"></circle>
+      </svg>
+      <div class="orb" id="orb" aria-hidden="true"><div class="orb-core"></div></div>
+      <div class="orb-text">
+        <p class="phase" id="phaseLabel" aria-live="polite">Tayyaar ho?</p>
+        <p class="phase-count" id="phaseCount">·</p>
+        <p class="phase-hint" id="phaseHint">Pattern chuno aur Shuru karo dabao</p>
+      </div>
+    </div>
+
+    <div class="session-meta" aria-label="Session progress">
+      <div><span>Baaki time</span><b id="timeLeft">3:00</b></div>
+      <div><span>Saans cycle</span><b id="cycleCount">0</b></div>
+      <div><span>Pattern</span><b id="patternName">5 – 5</b></div>
+    </div>
+    <div class="bar" aria-hidden="true"><div class="bar-fill" id="sessionBar"></div></div>
+
+    <div class="controls">
+      <button type="button" class="btn btn-primary" id="startBtn">▶ Shuru karo</button>
+      <button type="button" class="btn btn-ghost" id="resetBtn">↺ Reset</button>
+    </div>
+    <p class="done-note" id="doneNote" hidden>✨ Session poora. Aankhein kholo, ek gehri saans lo — ho gaya aaj ka kaam.</p>
+
+    <div class="toggles">
+      <label class="toggle"><input type="checkbox" id="bellToggle" checked><span></span>Ghanti (phase bell)</label>
+      <label class="toggle"><input type="checkbox" id="ambientToggle"><span></span>Halki dhun (ambient tone)</label>
+    </div>
+  </section>
+
+  <!-- Pattern picker -->
+  <section class="card reveal" aria-labelledby="patternTitle">
+    <h2 id="patternTitle">Saans ka pattern</h2>
+    <p class="note">Har pattern ka apna kaam hai. Jo mann ko suit kare, wahi pakdo.</p>
+    <div class="patterns" id="patterns" role="group" aria-label="Breathing patterns"></div>
+
+    <div class="custom" id="customBox" hidden>
+      <h3>Apna pattern banao</h3>
+      <div class="sliders">
+        <label>Saans andar <b id="vIn">4s</b><input type="range" id="sIn" min="2" max="10" step="1" value="4"></label>
+        <label>Roko (andar) <b id="vHold1">2s</b><input type="range" id="sHold1" min="0" max="10" step="1" value="2"></label>
+        <label>Saans bahar <b id="vOut">6s</b><input type="range" id="sOut" min="2" max="12" step="1" value="6"></label>
+        <label>Roko (bahar) <b id="vHold2">0s</b><input type="range" id="sHold2" min="0" max="10" step="1" value="0"></label>
+      </div>
+    </div>
+
+    <h3 class="dur-title">Kitni der?</h3>
+    <div class="durations" id="durations" role="group" aria-label="Session duration">
+      <button type="button" data-min="1">1 min</button>
+      <button type="button" data-min="2">2 min</button>
+      <button type="button" data-min="3" class="on">3 min</button>
+      <button type="button" data-min="5">5 min</button>
+      <button type="button" data-min="10">10 min</button>
+      <button type="button" data-min="15">15 min</button>
+    </div>
+  </section>
+
+  <!-- Week + log -->
+  <section class="card reveal" aria-labelledby="weekTitle">
+    <h2 id="weekTitle">Tumhara hafta</h2>
+    <p class="note">Roz thoda sa bhi kaafi hai. Streak tumhare browser mein hi save hoti hai.</p>
+    <div class="week" id="weekChart" aria-label="Minutes meditated in the last 7 days"></div>
+    <h3 class="dur-title">Pichhle sessions</h3>
+    <div id="logList"></div>
+  </section>
+
+  <!-- Guide -->
+  <section class="card reveal" aria-labelledby="guideTitle">
+    <h2 id="guideTitle">Chhoti si guide</h2>
+    <div class="guide">
+      <article><span aria-hidden="true">🪑</span><h3>Kaise baithein</h3><p>Kursi ya farsh, peeth seedhi par sakht nahi. Kandhe dhile, haath god mein. Aankhein band ya nazar neeche.</p></article>
+      <article><span aria-hidden="true">👃</span><h3>Naak se saans</h3><p>Andar bhi naak se, bahar bhi naak se — jab tak pattern kuch aur na kahe. Pet phoolna chahiye, chhaati kam.</p></article>
+      <article><span aria-hidden="true">💭</span><h3>Mann bhatkega</h3><p>Yahi toh practice hai. Khayal aaye toh khud ko daanto mat — bas naram se saans par wapas aa jao.</p></article>
+      <article><span aria-hidden="true">⏰</span><h3>Kab karein</h3><p>Subah uthte hi, kaam ke beech break mein, ya sone se pehle. Ek fix time pakad lo, aadat khud banegi.</p></article>
+    </div>
+    <p class="fine">SaansDost ek practice tool hai, ilaaj nahi. Saans ki takleef, chakkar ya koi medical condition ho toh pehle doctor se poochho, aur session mein asahaj lage toh turant ruk jao.</p>
+  </section>
+
+</main>
+
+<footer class="wrap reveal">
+  <p>SaansDost · Koi account nahi, koi upload nahi — sessions sirf tumhare browser ke localStorage mein rehte hain.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="script.js"></script>
+</body>
+</html>
