@@ -1,4 +1,4 @@
-# SaansDost — Meditation & Breathing
+# CalmBreath — Meditation & Breathing
 
 **Saans lo, mann shaant.** A calming breathing and meditation app that runs
 entirely in the browser.
@@ -24,4 +24,4 @@ Live: https://siddhesh3586.github.io/meditation-app/
 Plain HTML, CSS and vanilla JavaScript. No frameworks, no backend,
 no tracking. Sessions and preferences live only in the visitor's browser.
 
-SaansDost is a practice tool, not medical treatment.
+CalmBreath is a practice tool, not medical treatment.
