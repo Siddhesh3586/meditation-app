@@ -214,3 +214,163 @@ footer p{color:var(--muted);font-size:14px;text-align:center}
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+/* ============================================================
+   Uniqueness pass — Dawn Breath
+   Pre-dawn indigo sky easing to a soft peach horizon; the
+   breathing orb is a small rising sun. Translucent dusk
+   panels, hairline borders, thin letterspaced labels, light
+   type, and motion that only ever breathes — nothing bounces.
+   (This dawn gradient lives only on CalmBreath.)
+   ============================================================ */
+:root{
+  --bg:#141233;--bg2:rgba(30,25,72,.55);--card:rgba(28,23,66,.58);--card2:rgba(40,33,92,.52);
+  --ink:#f6efe8;--muted:#b9b5d9;--line:rgba(246,239,232,.15);
+  --sage:#f2b28c;--sage-deep:#c97a6b;--sand:#f7cfa9;--terra:#d98a9e;
+  --shadow:0 24px 50px -28px rgba(5,3,26,.8);
+}
+body{background:#141233}
+body::before{
+  background:
+    radial-gradient(1.5px 1.5px at 14% 12%,rgba(246,239,232,.75),transparent 100%),
+    radial-gradient(1px 1px at 32% 6%,rgba(246,239,232,.55),transparent 100%),
+    radial-gradient(1.5px 1.5px at 68% 10%,rgba(246,239,232,.65),transparent 100%),
+    radial-gradient(1px 1px at 86% 18%,rgba(246,239,232,.5),transparent 100%),
+    radial-gradient(1px 1px at 52% 16%,rgba(246,239,232,.45),transparent 100%),
+    radial-gradient(70% 42% at 50% 108%,rgba(242,178,140,.42),transparent 70%),
+    linear-gradient(180deg,#100e2e 0%,#1c1850 34%,#3a2a63 58%,#7a4468 80%,#c97a6b 93%,#e8a37c 100%)}
+body::after{opacity:.16}
+.drift{background:radial-gradient(460px 300px at 50% 88%,rgba(242,178,140,.13),transparent 70%);
+  animation-duration:46s}
+::selection{background:var(--sage);color:#241a4d}
+button:focus-visible,input:focus-visible{outline-color:var(--sand)}
+
+/* calm reveal: a slow dawn fade, no spring, no scale */
+.reveal{transform:translateY(12px);
+  transition:opacity 1.2s cubic-bezier(.25,.1,.25,1),transform 1.2s cubic-bezier(.25,.1,.25,1)}
+
+/* hero — minimal chrome, thin letterspaced label */
+.hero{padding-top:64px;text-align:left}
+.badge{background:none;border:none;box-shadow:none;padding:0;border-radius:0;
+  color:var(--muted);font-size:11px;font-weight:500;letter-spacing:.34em}
+.dot{background:var(--sage);box-shadow:0 0 10px rgba(242,178,140,.8);animation-duration:4.5s}
+h1{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  font-weight:200;letter-spacing:.005em;line-height:1.12}
+h1 em{font-family:Georgia,'Times New Roman',serif;font-weight:400;color:var(--sage)}
+.sub{color:var(--muted);font-weight:300;font-size:18px}
+.hero-stats{gap:34px;margin-top:38px}
+.hstat{background:none;border:none;border-top:1px solid var(--line);border-radius:0;
+  box-shadow:none;padding:14px 2px 0;min-width:104px;transition:none}
+.hstat:hover{transform:none}
+.hstat b{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-weight:200;font-size:38px;color:var(--sand)}
+.hstat span{font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase}
+
+/* cards — translucent dusk panels */
+.card{background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--line);border-radius:32px;box-shadow:var(--shadow);
+  padding:30px 26px;margin-top:26px}
+.card h2{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-weight:300;font-size:28px;letter-spacing:.01em}
+.card h3{font-weight:500;letter-spacing:.04em}
+.note{font-weight:300}
+.fine{border-top:1px solid var(--line)}
+
+/* presets / patterns / guide — quiet panels, gentle hover only */
+.preset,.pattern,.guide article,.log-row,.custom{
+  background:rgba(20,16,52,.45);border:1px solid var(--line);border-radius:22px;
+  transition:border-color .7s ease,background .7s ease}
+.preset{font-weight:500}
+.preset::after{display:none}
+.preset:hover,.pattern:hover,.guide article:hover{transform:none;border-color:rgba(242,178,140,.55)}
+.preset:active,.pattern:active{transform:none;background:rgba(58,42,99,.5)}
+.pattern.on{border-color:var(--sage);background:rgba(122,68,104,.38);
+  box-shadow:0 0 0 1px rgba(242,178,140,.6),0 18px 34px -22px rgba(242,178,140,.55)}
+.pattern b{font-weight:500}
+.pattern .nums{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-weight:200;color:var(--sand)}
+.custom{border-style:solid;animation-duration:1s}
+.sliders label{font-weight:500}
+.sliders input[type=range]{accent-color:var(--sage)}
+.guide article span{opacity:.92}
+.guide article p{font-weight:300}
+
+/* the orb — a small rising sun with a breathing halo.
+   script.js drives .orb's transform (session scale), so the idle
+   pulse lives on the halo pseudo-element, never on .orb itself. */
+.orb-zone::before{content:"";position:absolute;inset:4%;border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle,rgba(242,178,140,.34) 0%,rgba(217,138,158,.16) 46%,transparent 70%);
+  animation:dawnBreath 8s ease-in-out infinite}
+@keyframes dawnBreath{0%,100%{transform:scale(.93);opacity:.55}50%{transform:scale(1.07);opacity:.95}}
+.orb{background:
+    radial-gradient(circle at 50% 42%,#ffe9cf 0%,#f7cfa9 30%,#f2a98c 52%,#d97f8e 74%,#6b4479 100%);
+  box-shadow:0 0 56px rgba(242,178,140,.38),inset 0 -16px 34px rgba(58,42,99,.4)}
+.orb-core{background:radial-gradient(circle at 50% 42%,#fff6e8,#ffe3c2 58%,#f7cfa9);
+  box-shadow:0 0 30px rgba(255,227,194,.65)}
+.ring-bg{stroke:rgba(246,239,232,.16)}
+.ring-fg{stroke:var(--sage)}
+.phase{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-weight:300;color:#2a1c52;text-shadow:none;letter-spacing:.02em}
+.phase-count{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-weight:200;color:#2a1c52}
+.phase-hint{font-weight:500;color:#4a3368}
+.session-meta span{font-weight:500;letter-spacing:.24em;font-size:11px}
+.session-meta b{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-weight:300;color:var(--ink)}
+.bar{background:rgba(20,16,52,.5);border-color:var(--line);height:6px}
+.bar-fill{background:linear-gradient(90deg,var(--terra),var(--sage),var(--sand));
+  transition:width .6s ease}
+
+/* controls — soft dawn buttons, no pill template, no shine sweep */
+.btn{border-radius:16px;font-weight:500;letter-spacing:.03em;
+  transition:background .7s ease,border-color .7s ease,color .7s ease}
+.btn:hover{transform:none}
+.btn:active{transform:none}
+.btn-primary{background:linear-gradient(120deg,var(--sand),var(--sage) 55%,#e58f7d);
+  color:#2a1c52;box-shadow:0 18px 36px -18px rgba(242,178,140,.65)}
+.btn-primary::after{display:none}
+.btn-primary:hover{background:linear-gradient(120deg,#ffe3c2,var(--sand) 55%,var(--sage))}
+.btn-ghost{background:rgba(20,16,52,.4);color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:rgba(242,178,140,.55)}
+.done-note{color:var(--sand);font-weight:400;animation-duration:1.2s}
+.toggle{font-weight:400}
+.toggle span{background:rgba(20,16,52,.5);border-color:var(--line)}
+.toggle span::after{background:var(--muted);transition:transform .7s ease,background .5s ease}
+.toggle input:checked+span{background:var(--sage-deep)}
+.toggle input:checked+span::after{background:#fff6e8}
+.toggle input:focus-visible+span{outline-color:var(--sand)}
+
+/* durations — quiet rounded rectangles, not pills */
+.durations button{background:rgba(20,16,52,.45);border-color:var(--line);
+  border-radius:12px;font-weight:500;
+  transition:background .7s ease,border-color .7s ease,color .7s ease}
+.durations button:hover{transform:none;border-color:rgba(242,178,140,.55)}
+.durations button:active{transform:none}
+.durations button.on{background:var(--sage);color:#2a1c52;border-color:var(--sage)}
+
+/* week + log — horizon bars */
+.day .col{background:linear-gradient(180deg,var(--sand),var(--terra));
+  border-radius:12px 12px 4px 4px;transition:height 1.4s cubic-bezier(.25,.1,.25,1)}
+.day.today .col{background:linear-gradient(180deg,#fff0dd,var(--sage))}
+.day .mins{font-weight:500}
+.day .dname{font-weight:500;letter-spacing:.18em}
+.day.today .dname{color:var(--sand)}
+.log-row{animation-duration:1s}
+.log-row .what b{font-weight:500}
+.log-row .del{border-color:var(--line);border-radius:12px;font-weight:500;
+  transition:color .5s ease,border-color .5s ease}
+.log-row .del:hover{color:#f0b8c4;border-color:rgba(217,138,158,.6);transform:none}
+.empty{border:1px solid var(--line);border-radius:22px;font-weight:300}
+footer p{font-weight:300;letter-spacing:.02em}
+.toast{background:var(--sand);color:#2a1c52;font-weight:500;border-radius:16px;
+  animation-duration:1s}
+
+@media (max-width:560px){
+  .card{padding:24px 18px;border-radius:26px}
+  .orb{box-shadow:0 0 38px rgba(242,178,140,.34),inset 0 -14px 28px rgba(58,42,99,.4)}
+  .hero-stats{gap:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  .orb-zone::before{animation:none;opacity:.7}
+}
